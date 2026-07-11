@@ -1,0 +1,16 @@
+{
+  "name": "viaops-zero-to-prod",
+  "version": "1.0.0",
+  "description": "Projet fil rouge ViaOps — API Express deployee via un pipeline DevOps complet",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "keywords": ["devops", "cicd", "docker", "kubernetes", "gitops"],
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

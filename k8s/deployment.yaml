@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: viaops-zero-to-prod
+  labels:
+    app: viaops-zero-to-prod
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: viaops-zero-to-prod
+  template:
+    metadata:
+      labels:
+        app: viaops-zero-to-prod
+    spec:
+      containers:
+        - name: api
+          image: viaops-zero-to-prod:latest   # mis a jour par la CI avec le tag $GIT_COMMIT
+          ports:
+            - containerPort: 3000
+          env:
+            - name: NODE_ENV
+              value: "production"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "300m"
+              memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: viaops-zero-to-prod-svc
+spec:
+  selector:
+    app: viaops-zero-to-prod
+  ports:
+    - port: 80
+      targetPort: 3000
+  type: LoadBalancer

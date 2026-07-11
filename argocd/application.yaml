@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: viaops-zero-to-prod
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/seydinalimamoulayeyade/viaops-zero-to-prod
+    targetRevision: HEAD
+    path: k8s
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: production
+  syncPolicy:
+    automated:
+      prune: true      # supprime du cluster ce qui n'est plus dans Git
+      selfHeal: true   # restaure l'etat Git si drift detecte
+    syncOptions:
+      - CreateNamespace=true
